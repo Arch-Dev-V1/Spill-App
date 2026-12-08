@@ -24,7 +24,6 @@ struct TranscriptionServiceEndpoint: Endpoint {
 }
 
 final class OpenAITranscriptionService: AudioTranscriptionServiceRepository {
-    private let apiKey: String = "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"
     private let apiClient: APIClient
     
     init(apiClient: APIClient) {
@@ -45,7 +44,7 @@ final class OpenAITranscriptionService: AudioTranscriptionServiceRepository {
             data: audioData
         )
         let headers = [
-            "Authorization":"Bearer \(apiKey)",
+            "Authorization":"Bearer \(apiClient.api_key)",
             "Content-Type": multipartFormRequestData.contentType
         ]
 

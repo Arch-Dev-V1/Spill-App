@@ -8,7 +8,18 @@
 import Foundation
 
 protocol APIClient {
+    var api_key: String { get }
     func executeRequest<E: Endpoint>(_ endpoint: E) async throws -> E.Response
+}
+
+extension APIClient {
+    var api_key: String {
+        guard let key = Bundle.main.object(forInfoDictionaryKey: "OPENAI_API_KEY") as? String,
+              !key.isEmpty else {
+            fatalError("Missing OPENAI_API_KEY in Secrets.xcconfig")
+        }
+        return key
+    }
 }
 
 struct HttpClient: APIClient {
