@@ -19,7 +19,10 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-
+      - name: Select Xcode 27.2
+        run: |
+          ls -d /Applications/Xcode*
+          sudo xcode-select -s /Applications/Xcode_27.2.app
       - name: Show Xcode version
         run: xcodebuild -version
 
