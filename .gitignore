@@ -1,62 +1,54 @@
-# Xcode
-#
-# gitignore contributors: remember to update Global/Xcode.gitignore, Objective-C.gitignore & Swift.gitignore
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
 
-## User settings
+# Xcode User Data & State (Prevent merge conflicts)
 xcuserdata/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
 
-## Obj-C/Swift specific
-*.hmap
-
-## App packaging
+# Build & DerivedData
+build/
+DerivedData/
 *.ipa
 *.dSYM.zip
 *.dSYM
 
-## Playgrounds
+# Swift Package Manager (SPM)
+.swiftpm/
+# Note: Keep Package.resolved committed for reproducible builds in apps.
+# Uncomment the line below ONLY if you are developing a standalone Swift library:
+# Package.resolved
+
+# CocoaPods (Uncomment Pods/ if you prefer not to commit dependencies)
+# Pods/
+.cocoapods/
+
+# Carthage
+Carthage/Build/
+Carthage/Checkouts
+
+# Playgrounds
 timeline.xctimeline
 playground.xcworkspace
 
-# Swift Package Manager
-#
-# Add this line if you want to avoid checking in source code from Swift Package Manager dependencies.
-# Packages/
-# Package.pins
-# Package.resolved
-# *.xcodeproj
-#
-# Xcode automatically generates this directory with a .xcworkspacedata file and xcuserdata
-# hence it is not needed unless you have added a package configuration file to your project
-# .swiftpm
-
-.build/
-
-# CocoaPods
-#
-# We recommend against adding the Pods directory to your .gitignore. However
-# you should judge for yourself, the pros and cons are mentioned at:
-# https://guides.cocoapods.org/using/using-cocoapods.html#should-i-check-the-pods-directory-into-source-control
-#
-# Pods/
-#
-# Add this line if you want to avoid checking in source code from the Xcode workspace
-# *.xcworkspace
-
-# Carthage
-#
-# Add this line if you want to avoid checking in source code from Carthage dependencies.
-# Carthage/Checkouts
-
-Carthage/Build/
-
-# fastlane
-#
-# It is recommended to not store the screenshots in the git repo.
-# Instead, use fastlane to re-generate the screenshots whenever they are needed.
-# For more information about the recommended setup visit:
-# https://docs.fastlane.tools/best-practices/source-control/#source-control
-
+# Fastlane
 fastlane/report.xml
 fastlane/Preview.html
 fastlane/screenshots/**/*.png
 fastlane/test_output
+
+# Code Coverage & Archives
+*.xccovreport
+*.xccovarchive
+*.xcarchive
+
+# Environment & Secrets (Never commit API keys or signing certificates)
+.env
+*.p12
+*.mobileprovision
+*.cer
