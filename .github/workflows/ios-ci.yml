@@ -30,11 +30,13 @@ jobs:
         run: xcrun simctl list devices available
 
       - name: Build and run tests
-        run: |
+          run: |
+          SIMULATOR_ID=$(xcrun simctl list devices available iPhone | grep -m 1 -oE '[A-F0-9-]{36}')
+          echo "Using Simulator ID: $SIMULATOR_ID"
           xcodebuild test \
-            -project SpillApp.xcodeproj \
-            -scheme SpillApp \
-            -destination 'platform=iOS Simulator,name=iPhone 16' \
-            -parallel-testing-enabled NO \
-            CODE_SIGNING_ALLOWED=NO
+              -project SpillApp.xcodeproj \
+              -scheme SpillApp \
+              -destination "platform=iOS Simulator,id=$SIMULATOR_ID" \
+              -parallel-testing-enabled NO \
+              CODE_SIGNING_ALLOWED=NO
 
