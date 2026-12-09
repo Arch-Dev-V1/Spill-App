@@ -66,6 +66,8 @@ final class VoiceNotesViewModel {
     func stopRecording() async {
         savedFileURL = await recorderService.stopRecording()
         isRecording = false
+        
+        await startTranscribing()
     }
     
     func startTranscribing() async {

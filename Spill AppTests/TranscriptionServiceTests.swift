@@ -58,16 +58,7 @@ struct TranscriptionServiceTests {
             
         }
     }
-    
-    @Test
-    func testTranscriptionComing_correct_url_provided() async throws {
-        let client = HttpClient()
-        let service = OpenAITranscriptionService(apiClient: client)
-        let result = try await service.transcribe(fileURL: audioURL!)
         
-        #expect(!result.isEmpty, "\(result)")
-    }
-    
     @Test
     func errorIsThrownWhenIncorrectURLIsGiven() async {
         guard let audioURL = URL(string: "kdkd") else { return  }

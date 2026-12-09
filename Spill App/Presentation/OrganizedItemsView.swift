@@ -12,6 +12,11 @@ struct OrganizedItemsView: View {
     
     let transcript: String
     var body: some View {
-      Text("")
+      Text("THis is test item")
+            .accessibilityIdentifier("test-item")
     }
+}
+
+#Preview {
+    OrganizedItemsView(viewModel: OrganizedItemsViewModel(organizeItemsUseCase: OpenAIOrganizeItemsUseCase(repository: OpenAIBrainDumpService(apiClient: HttpClient()))), transcript: "")
 }

@@ -20,6 +20,9 @@ struct Spill_AppApp: App {
 }
 
 final class AppContainer {
+    let isUITesting = ProcessInfo.processInfo.arguments
+        .contains("-ui-testing")
+    
     private let apiClient: APIClient
     
     private lazy var transcriptionRepository: AudioTranscriptionServiceRepository = {
@@ -35,8 +38,17 @@ final class AppContainer {
     
     @MainActor
     func makeVoiceNotesViewModel() -> VoiceNotesViewModel {
-        let transcriptionUseCase = OpenAIAudioTranscriptionUseCase(repository: transcriptionRepository)
-        return VoiceNotesViewModel(audioTranscriptionUseCase: transcriptionUseCase, recorderService: MockAudioRecorderService())
+        let transcriptionUseCase: AudioTranscriptionUseCase
+        let recordingService: AudioRecordingService
+        
+        if isUITesting {
+            transcriptionUseCase = MockAudioTranscriptionUseCase()
+            recordingService = MockAudioRecorderService()
+        } else {
+            transcriptionUseCase = OpenAIAudioTranscriptionUseCase(repository: transcriptionRepository)
+            recordingService = AVAudioRecorderService()
+        }
+        return VoiceNotesViewModel(audioTranscriptionUseCase: transcriptionUseCase, recorderService: recordingService)
     }
     
     func makeOrganizeItemsViewModel() -> OrganizedItemsViewModel {

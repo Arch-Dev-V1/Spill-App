@@ -38,6 +38,7 @@ struct ContentView: View {
                 Text("BrainDump")
                     .font(.largeTitle)
                     .bold()
+                    .accessibilityIdentifier("brainDumpTitle")
                 
                 Text(
                     isHoldingButton
@@ -46,7 +47,7 @@ struct ContentView: View {
                 )
                 .font(.title3)
                 .foregroundStyle(.secondary)
-                
+                .accessibilityIdentifier("recordingInstruction")
                 // Recording Button
                 ZStack {
                     
@@ -93,6 +94,12 @@ struct ContentView: View {
                     },
                     perform: {}
                 )
+                .accessibilityElement()
+                .accessibilityLabel(
+                    isHoldingButton ? "Recording button" : "Hold to record"
+                )
+                .accessibilityHint("Press and hold to record your voice")
+                .accessibilityIdentifier("recordingButton")
                 
                 Text(isHoldingButton ? "Release to stop" : "Hold to record")
                     .font(.headline)
@@ -101,18 +108,20 @@ struct ContentView: View {
                 if viewModel.isRecording {
                     Label("Recording", systemImage: "record.circle.fill")
                         .foregroundStyle(.red)
+                        .accessibilityIdentifier("recordingStatus")
                 }
                 
                 if let recordingURL = viewModel.savedFileURL,
                    !viewModel.isRecording {
                     
                     VStack(spacing: 6) {
-                        Text("Recording saved")
+                        Text("Recording saved. Transcribing now...")
                             .font(.headline)
                         
                         Text(recordingURL.lastPathComponent)
                             .font(.caption)
                             .foregroundStyle(.secondary)
+                            .accessibilityIdentifier("recording-path")
                     }
                 }
                 if let message = viewModel.errorMessage {
@@ -126,17 +135,17 @@ struct ContentView: View {
                 Spacer()
             }
             .padding()
+            .navigationDestination(for: AppRoute.self) { type in
+                switch type {
+                case .organizedItemsView(let transcript):
+                    OrganizedItemsView(viewModel: (container?.makeOrganizeItemsViewModel())!, transcript: transcript)
+                    
+                }
+            }
         }
         .onChange(of: viewModel.transcript) { oldValue, newValue in
             guard !newValue.isEmpty else { return }
             router.push(.organizedItemsView(transcript: newValue))
-        }
-        .navigationDestination(for: AppRoute.self) { type in
-            switch type {
-            case .organizedItemsView(let transcript):
-                OrganizedItemsView(viewModel: (container?.makeOrganizeItemsViewModel())!, transcript: transcript)
-                
-            }
         }
     }
 }
