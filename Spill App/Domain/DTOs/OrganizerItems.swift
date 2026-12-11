@@ -6,7 +6,7 @@
 //
 import Foundation
 
-struct OrganizerItems {
+struct OrganizerItems: Identifiable, Sendable, Equatable {
     let id = UUID()
     let type: Category
     let title: String

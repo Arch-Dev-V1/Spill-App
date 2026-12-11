@@ -52,6 +52,9 @@ final class OpenAITranscriptionService: AudioTranscriptionServiceRepository {
         
         do {
             let result = try await self.apiClient.executeRequest(endpoint)
+            if result.text.isEmpty {
+                throw TranscriptionError.error(message: "Empty transcript")
+            }
             return result.text
             
         } catch let error as APIError {

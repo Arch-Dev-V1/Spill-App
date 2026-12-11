@@ -39,14 +39,21 @@ final class AppContainer {
     @MainActor
     func makeVoiceNotesViewModel() -> VoiceNotesViewModel {
         let transcriptionUseCase: AudioTranscriptionUseCase
-        let recordingService: AudioRecordingService
+        var recordingService: AudioRecordingService
+        
+        #if DEBUG
+        
+        recordingService = MockAudioRecorderService()
+        #else
+        recordingService = AVAudioRecorderService()
+
+#endif
         
         if isUITesting {
             transcriptionUseCase = MockAudioTranscriptionUseCase()
-            recordingService = MockAudioRecorderService()
+            
         } else {
             transcriptionUseCase = OpenAIAudioTranscriptionUseCase(repository: transcriptionRepository)
-            recordingService = AVAudioRecorderService()
         }
         return VoiceNotesViewModel(audioTranscriptionUseCase: transcriptionUseCase, recorderService: recordingService)
     }
